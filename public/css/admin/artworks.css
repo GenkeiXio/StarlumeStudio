@@ -1,0 +1,205 @@
+/* =========================================================
+   ARTWORKS PAGE — SPECIFIC STYLES
+   (Extends admin.css — do not import fonts or variables here)
+   ========================================================= */
+
+/* ── ARTWORK DETAIL PANEL ────────────────────────────────── */
+.artwork-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.artwork-preview-box {
+    background: var(--bg);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.artwork-preview-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s var(--ease);
+}
+
+.artwork-preview-box:hover img { transform: scale(1.04); }
+
+/* Overlay controls on hover */
+.artwork-preview-box .preview-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(18,15,30,.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity .25s var(--ease);
+}
+
+.artwork-preview-box:hover .preview-overlay { opacity: 1; }
+
+/* ── TAG INPUT ───────────────────────────────────────────── */
+.tag-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: var(--shadow-sm);
+    cursor: text;
+    transition: border-color .2s, box-shadow .2s;
+    min-height: 44px;
+    align-items: center;
+}
+
+.tag-wrap:focus-within {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(155,114,245,.15);
+}
+
+.tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    background: var(--purple-light);
+    color: var(--purple);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.tag-chip button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: currentColor;
+    opacity: .65;
+    padding: 0;
+    line-height: 0;
+    transition: opacity .15s;
+}
+
+.tag-chip button:hover { opacity: 1; }
+.tag-chip button i { width: 12px; height: 12px; }
+
+.tag-input-field {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    flex: 1;
+    min-width: 80px;
+}
+
+.tag-input-field::placeholder { color: var(--muted); }
+
+/* ── CATEGORY PILLS ──────────────────────────────────────── */
+.category-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+
+.cat-pill {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .18s var(--ease);
+}
+
+.cat-pill:hover  { border-color: var(--purple); color: var(--purple); background: var(--purple-light); }
+.cat-pill.active { background: var(--grad); border-color: transparent; color: #fff; box-shadow: var(--shadow-pink); }
+
+/* ── BULK ACTION BAR ─────────────────────────────────────── */
+.bulk-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, rgba(232,64,138,.08), rgba(155,114,245,.08));
+    border: 1px solid var(--pink-glow);
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+    animation: slideDown .25s var(--ease);
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.bulk-count { font-size: 13.5px; font-weight: 600; color: var(--text); }
+.bulk-count span { color: var(--pink); }
+.bulk-divider { width: 1px; height: 20px; background: var(--border); }
+
+/* ── ARTWORK TABLE SPECIFIC ──────────────────────────────── */
+.artwork-row-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+}
+
+.artwork-row-placeholder {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, var(--pink-light), var(--purple-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.artwork-row-placeholder i { width: 20px; height: 20px; color: var(--purple); opacity: .6; }
+
+/* ── IMAGE COUNT BADGE ───────────────────────────────────── */
+.img-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.img-count i { width: 13px; height: 13px; }
+
+/* ── STATS MINI CHART (bar chart via CSS) ────────────────── */
+.mini-bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 32px;
+}
+
+.mini-bar {
+    flex: 1;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(to top, var(--pink), var(--purple));
+    opacity: .6;
+    transition: opacity .2s;
+    min-width: 4px;
+}
+
+.mini-bar:hover { opacity: 1; }

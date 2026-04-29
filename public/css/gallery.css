@@ -1,181 +1,597 @@
-/* ===== GALLERY PAGE ===== */
-    .gallery-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 24px;
-    }
-
-    .art-card {
-        background: white;
-        border-radius: var(--radius-lg);
-        border: 1px solid var(--border);
-        overflow: hidden;
-        transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-        cursor: pointer;
-        box-shadow: var(--shadow-sm);
-    }
-    .art-card:hover {
-        transform: translateY(-6px) scale(1.01);
-        box-shadow: var(--shadow-lg);
-    }
-
-    .art-card-image {
-        aspect-ratio: 3/4;
-        background: linear-gradient(145deg, var(--lavender-100), var(--pink-100));
+/* ==========================================================================
+   STARLUME — GALLERY PAGE  v4.0
+   ========================================================================== */
+/* ==========================================================================
+    GALLERY HERO BACKGROUND 
+   ========================================================================== */
+    .page-hero {
         position: relative;
         overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .art-card-image img {
-        width: 100%; height: 100%;
-        object-fit: cover;
-        transition: transform 0.35s ease;
-    }
-    .art-card:hover .art-card-image img { transform: scale(1.05); }
-
-    .art-card-placeholder {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
-        color: var(--lavender-300);
-    }
-    .art-card-placeholder i { width: 32px; height: 32px; }
-    .art-card-placeholder span { font-size: 12px; }
-
-    /* Hover overlay */
-    .art-card-overlay {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(to top, rgba(45,36,56,0.75) 0%, transparent 55%);
-        opacity: 0;
-        transition: opacity 0.28s ease;
-        display: flex;
-        align-items: flex-end;
-        padding: 16px;
-        gap: 8px;
-    }
-    .art-card:hover .art-card-overlay { opacity: 1; }
-    .art-card-overlay .btn { flex: 1; }
-
-    .art-card-body { padding: 14px 16px 16px; }
-    .art-card-title {
-        font-family: var(--font-display);
-        font-size: 16px;
-        font-weight: 600;
-        color: var(--charcoal);
-        margin-bottom: 4px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-    .art-card-desc {
-        font-size: 13px;
-        color: var(--muted);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-    .art-card-tags {
-        display: flex;
-        gap: 6px;
-        flex-wrap: wrap;
-        margin-top: 10px;
-    }
-    .art-tag {
-        padding: 3px 10px;
-        border-radius: 99px;
-        font-size: 11px;
-        font-weight: 600;
-        background: var(--lavender-100);
-        color: var(--lavender-400);
-    }
-
-    /* ===== LIGHTBOX ===== */
-    .lightbox {
-        position: fixed;
-        inset: 0;
-        z-index: 200;
-        background: rgba(20,15,30,0.88);
-        backdrop-filter: blur(8px);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.25s ease;
-    }
-    .lightbox.open { opacity: 1; pointer-events: all; }
-    .lightbox-content {
-        background: white;
-        border-radius: var(--radius-xl);
-        max-width: 820px;
-        width: 100%;
-        max-height: 90vh;
-        overflow: hidden;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        box-shadow: 0 32px 80px rgba(0,0,0,0.4);
-        transform: scale(0.92) translateY(20px);
-        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .lightbox.open .lightbox-content { transform: scale(1) translateY(0); }
-    .lightbox-image {
-        background: linear-gradient(145deg, var(--lavender-100), var(--pink-100));
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 400px;
-    }
-    .lightbox-image img { width: 100%; height: 100%; object-fit: cover; }
-    .lightbox-placeholder { color: var(--lavender-300); }
-    .lightbox-placeholder i { width: 48px; height: 48px; }
-    .lightbox-info { padding: 32px 28px; overflow-y: auto; }
-    .lightbox-close {
-        position: absolute;
-        top: 16px; right: 16px;
-        width: 36px; height: 36px;
-        border-radius: 50%;
-        background: rgba(255,255,255,0.15);
-        color: white;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        transition: background 0.18s;
-        border: none;
-    }
-    .lightbox-close:hover { background: rgba(255,255,255,0.25); }
-    .lightbox-close i { width: 18px; height: 18px; }
-    .lightbox-title {
-        font-family: var(--font-display);
-        font-size: 24px;
-        font-weight: 700;
-        color: var(--charcoal);
-        margin-bottom: 12px;
-        line-height: 1.2;
-    }
-    .lightbox-desc { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 20px; }
-
-    /* ===== EMPTY STATE ===== */
-    .empty-state {
-        text-align: center;
         padding: 80px 24px;
-        color: var(--muted);
-        grid-column: 1 / -1;
+        text-align: center;
     }
-    .empty-state i { width: 48px; height: 48px; color: var(--lavender-300); margin: 0 auto 16px; display: block; }
-    .empty-state h3 { font-family: var(--font-display); font-size: 20px; color: var(--charcoal); margin-bottom: 8px; }
 
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 900px) {
-        .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-        .lightbox-content { grid-template-columns: 1fr; max-height: 85vh; }
-        .lightbox-image { min-height: 280px; }
+    /* BACKGROUND LAYER */
+    .page-hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+
+        background:
+            linear-gradient(rgba(255,255,255,0.55), rgba(255,255,255,0.55)),
+            url('/assets/StarlumeGalleryPage.png') center/cover no-repeat,
+            radial-gradient(ellipse at 15% 50%, rgba(249,168,212,0.25) 0%, transparent 55%),
+            radial-gradient(ellipse at 85% 30%, rgba(196,181,253,0.25) 0%, transparent 55%),
+            radial-gradient(ellipse at 55% 90%, rgba(147,210,255,0.15) 0%, transparent 55%);
+
+        z-index: 0;
+        pointer-events: none;
+        backdrop-filter: blur(2px);
     }
-    @media (max-width: 640px) {
-        .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+    /* CONTENT ABOVE BACKGROUND */
+    .page-hero-inner {
+        position: relative;
+        z-index: 1;
     }
+
+    .page-hero::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            120deg,
+            rgba(244,114,182,0.08),
+            rgba(147,197,253,0.08),
+            rgba(103,232,249,0.08)
+        );
+        z-index: 0;
+    }
+
+
+/* ==========================================================================
+   1. GRID
+   ========================================================================== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* ==========================================================================
+   2. ART CARD — BASE
+   ========================================================================== */
+.art-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg, 22px);
+    border: 1px solid rgba(196, 181, 253, 0.15);
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+
+    /* 3-D tilt */
+    transform-style: preserve-3d;
+    perspective: 900px;
+    will-change: transform;
+
+    /* Default: smooth but not competing with the tilt JS */
+    transition: box-shadow 0.45s ease, border-color 0.3s ease;
+    box-shadow: 0 4px 18px rgba(244, 114, 182, 0.07);
+}
+
+/* Respond quickly while cursor is moving */
+.art-card.tilt-active {
+    transition: transform 0.08s linear, box-shadow 0.08s linear;
+}
+
+/* Spring-back on mouse leave */
+.art-card.tilt-leave {
+    transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1),
+                box-shadow  0.65s cubic-bezier(0.23, 1, 0.32, 1),
+                border-color 0.3s ease;
+}
+
+.art-card:hover {
+    border-color: rgba(249, 168, 212, 0.45);
+    box-shadow:
+        0 22px 55px rgba(244, 114, 182, 0.16),
+        0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* ==========================================================================
+   3. SHINE SWEEP (::before)
+   ========================================================================== */
+.art-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(
+        118deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.52) 48%,
+        transparent 100%
+    );
+    transform: translateX(-110%);
+    opacity: 0;
+    z-index: 5;
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+.art-card:hover::before {
+    opacity: 1;
+    animation: shine 0.72s ease forwards;
+}
+
+@keyframes shine {
+    from { transform: translateX(-110%); }
+    to   { transform: translateX(125%); }
+}
+
+/* ==========================================================================
+   4. CURSOR GLOW (::after)
+   ========================================================================== */
+.art-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.18) 0%,
+        transparent 55%
+    );
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.art-card:hover::after { opacity: 1; }
+
+/* ==========================================================================
+   5. IMAGE AREA
+   ========================================================================== */
+.art-card-image {
+    aspect-ratio: 3 / 4;
+    background: linear-gradient(145deg, #fdf4ff 0%, #e0f2fe 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.art-card-image img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.art-card:hover .art-card-image img { transform: scale(1.09); }
+
+/* Fade-in when image finishes loading */
+.art-card-image img { opacity: 0; transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.23,1,0.32,1); }
+.art-card-image img.loaded { opacity: 1; }
+
+/* Placeholder */
+.art-card-placeholder {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 10px;
+    color: #c4b5fd; user-select: none;
+}
+.art-card-placeholder i   { width: 32px; height: 32px; }
+.art-card-placeholder span { font-size: 12px; }
+
+/* ==========================================================================
+   6. ANIMATED GRADIENT OVERLAY
+   ========================================================================== */
+.art-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+        125deg,
+        rgba(244, 114, 182, 0.6),
+        rgba(147, 197, 253, 0.6),
+        rgba(103, 232, 249, 0.55)
+    );
+    background-size: 220% 220%;
+    animation: gradientMove 7s ease infinite;
+
+    display: flex; align-items: flex-end;
+    padding: 16px; gap: 8px;
+
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 3;
+}
+
+.art-card:hover .art-card-overlay { opacity: 1; }
+.art-card-overlay .btn { flex: 1; }
+
+@keyframes gradientMove {
+    0%   { background-position: 0%   50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0%   50%; }
+}
+
+/* ==========================================================================
+   7. CARD BODY
+   ========================================================================== */
+.art-card-body { padding: 14px 16px 16px; }
+
+.art-card-title {
+    font-family: var(--font-display, 'Playfair Display', serif);
+    font-size: 16px; font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 4px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    transition: color 0.2s ease;
+}
+.art-card:hover .art-card-title { color: #ec4899; }
+
+.art-card-desc {
+    font-size: 13px; color: #6b7280;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.art-card-tags {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.art-tag {
+    padding: 3px 10px; border-radius: 99px;
+    font-size: 11px; font-weight: 600;
+    background: #ede9fe; color: #a78bfa;
+    transition: background 0.18s, color 0.18s;
+    cursor: pointer;
+}
+.art-tag:hover { background: #ec4899; color: #fff; }
+
+/* ==========================================================================
+   8. SPARKLE TRAIL (throttled via JS)
+   ========================================================================== */
+.sparkle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: sparkleFloat 0.85s ease forwards;
+    z-index: 6;
+    width: 5px; height: 5px;
+}
+
+@keyframes sparkleFloat {
+    0%   { opacity: 1; transform: scale(1)    translateY(0); }
+    55%  { opacity: 0.5; }
+    100% { opacity: 0; transform: scale(0.3) translateY(-18px); }
+}
+
+/* ==========================================================================
+   9. BURST PARTICLES (mouseenter)
+   ========================================================================== */
+.art-particles {
+    position: absolute; inset: 0;
+    pointer-events: none; overflow: hidden;
+    z-index: 5;
+}
+
+.art-particle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+    animation: floatParticle 1.15s ease forwards;
+}
+
+@keyframes floatParticle {
+    0%   { transform: translateY(0)     scale(0.4); opacity: 0; }
+    18%  { opacity: 0.88; }
+    100% { transform: translateY(-54px) scale(1.1); opacity: 0; }
+}
+
+/* ==========================================================================
+   10. SKELETON LOADING
+   ========================================================================== */
+.art-card.is-loading .art-card-image {
+    background: linear-gradient(90deg, #f0e8ff 0%, #e8dfff 45%, #f0e8ff 100%);
+    background-size: 200% 100%;
+    animation: skeletonShimmer 1.6s ease-in-out infinite;
+}
+
+.art-card.is-loading .art-card-title,
+.art-card.is-loading .art-card-desc {
+    background: #ede9fe; color: transparent;
+    border-radius: 6px;
+    animation: skeletonShimmer 1.6s ease-in-out infinite;
+    user-select: none;
+}
+
+@keyframes skeletonShimmer {
+    0%   { background-position:  200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ==========================================================================
+   11. SCROLL REVEAL
+   ========================================================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.72s ease, transform 0.72s ease;
+}
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+
+/* Staggered grid — up to 12 items */
+.reveal-stagger > * {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal-stagger.in-view > *:nth-child(1)   { opacity:1; transform:none; transition-delay:0.04s; }
+.reveal-stagger.in-view > *:nth-child(2)   { opacity:1; transform:none; transition-delay:0.10s; }
+.reveal-stagger.in-view > *:nth-child(3)   { opacity:1; transform:none; transition-delay:0.16s; }
+.reveal-stagger.in-view > *:nth-child(4)   { opacity:1; transform:none; transition-delay:0.22s; }
+.reveal-stagger.in-view > *:nth-child(5)   { opacity:1; transform:none; transition-delay:0.28s; }
+.reveal-stagger.in-view > *:nth-child(6)   { opacity:1; transform:none; transition-delay:0.34s; }
+.reveal-stagger.in-view > *:nth-child(7)   { opacity:1; transform:none; transition-delay:0.38s; }
+.reveal-stagger.in-view > *:nth-child(8)   { opacity:1; transform:none; transition-delay:0.42s; }
+.reveal-stagger.in-view > *:nth-child(9)   { opacity:1; transform:none; transition-delay:0.46s; }
+.reveal-stagger.in-view > *:nth-child(n+10){ opacity:1; transform:none; transition-delay:0.50s; }
+
+/* ==========================================================================
+   12. LIGHTBOX
+   ========================================================================== */
+.lightbox {
+    position: fixed; inset: 0; z-index: 500;
+    background: rgba(15, 10, 26, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.28s ease;
+}
+.lightbox.open { opacity: 1; pointer-events: all; }
+
+.lightbox-content {
+    background: white;
+    border-radius: var(--radius-xl, 28px);
+    max-width: 880px; width: 100%;
+    max-height: 92vh; overflow: hidden;
+    display: grid; grid-template-columns: 1.15fr 1fr;
+    box-shadow: 0 44px 110px rgba(0, 0, 0, 0.55);
+    transform: scale(0.9) translateY(26px);
+    transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+}
+.lightbox.open .lightbox-content { transform: scale(1) translateY(0); }
+
+/* Image side */
+.lightbox-image {
+    background: linear-gradient(145deg, #ede9fe, #fce7f3);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 450px; overflow: hidden; position: relative;
+}
+.lightbox-image img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.lightbox-image:hover img { transform: scale(1.04); }
+
+.lightbox-placeholder { color: #c4b5fd; }
+.lightbox-placeholder i { width: 52px; height: 52px; }
+
+/* Info side */
+.lightbox-info {
+    padding: 36px 30px;
+    overflow-y: auto;
+    display: flex; flex-direction: column; gap: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: #e9d5ff transparent;
+}
+
+.lightbox-title {
+    font-family: var(--font-display, 'Playfair Display', serif);
+    font-size: 26px; font-weight: 700;
+    color: #2d2438; line-height: 1.2; margin: 0;
+}
+
+.lightbox-desc {
+    font-size: 14px; color: #8b7fa3;
+    line-height: 1.75; margin: 0; flex: 1;
+}
+
+/* Close */
+.lightbox-close {
+    position: absolute; top: 14px; right: 14px;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: white; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.18s ease, transform 0.22s ease;
+    z-index: 10;
+}
+.lightbox-close:hover { background: rgba(255,255,255,0.3); transform: scale(1.1) rotate(90deg); }
+.lightbox-close i { width: 16px; height: 16px; }
+
+/* Prev / Next */
+.lightbox-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.18s ease, transform 0.2s ease;
+    z-index: 10;
+}
+.lightbox-nav:hover { background: rgba(255,255,255,0.28); }
+.lightbox-prev { left: 14px; }
+.lightbox-prev:hover { transform: translateY(-50%) scale(1.1) translateX(-2px); }
+.lightbox-next { right: 14px; }
+.lightbox-next:hover { transform: translateY(-50%) scale(1.1) translateX(2px); }
+.lightbox-nav i { width: 18px; height: 18px; }
+
+/* Counter pill */
+.lightbox-counter {
+    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+    font-size: 11.5px; font-weight: 600; letter-spacing: 0.07em;
+    color: rgba(255, 255, 255, 0.75);
+    background: rgba(0, 0, 0, 0.32);
+    backdrop-filter: blur(6px);
+    padding: 4px 14px; border-radius: 99px;
+    z-index: 10; pointer-events: none;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   13. SEARCH + FILTER UI
+   ========================================================================== */
+.search-wrap {
+    position: relative; max-width: 440px; margin: 0 auto 20px;
+}
+.search-wrap > i {
+    position: absolute; left: 14px; top: 50%;
+    transform: translateY(-50%);
+    width: 16px; height: 16px; color: #b8aece;
+    pointer-events: none; z-index: 1;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 42px 12px 44px;
+    border-radius: 99px;
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; color: #2d2438;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    box-shadow: 0 2px 14px rgba(100, 80, 140, 0.08);
+}
+.search-input::placeholder { color: #b8aece; }
+.search-input:focus {
+    border-color: #f9a8d4;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 0 0 4px rgba(249, 168, 212, 0.2);
+}
+
+/* ✕ Clear button inside search */
+.search-clear {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #d1c4e9; color: white; border: none; cursor: pointer;
+    display: none; align-items: center; justify-content: center;
+    font-size: 11px; line-height: 1;
+    transition: background 0.18s;
+    z-index: 2;
+}
+.search-clear.visible { display: flex; }
+.search-clear:hover { background: #ec4899; }
+
+/* Filter chips */
+.filter-row {
+    display: flex; align-items: center; gap: 8px;
+    flex-wrap: wrap; justify-content: center;
+}
+
+.chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 15px; border-radius: 99px;
+    font-size: 12px; font-weight: 600;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(8px);
+    color: #8b7fa3;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    transition: all 0.22s ease;
+    white-space: nowrap; user-select: none;
+}
+.chip:hover {
+    background: rgba(255, 255, 255, 0.92);
+    color: #2d2438;
+    border-color: rgba(249, 168, 212, 0.5);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(244, 114, 182, 0.12);
+}
+.chip.active {
+    background: #ec4899; color: #fff; border-color: #ec4899;
+    box-shadow: 0 4px 16px rgba(236, 72, 153, 0.35);
+    transform: translateY(-1px);
+}
+
+/* Count badge */
+.chip-count {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 99px; padding: 0 6px;
+    font-size: 10px; font-weight: 700; line-height: 1.6;
+    min-width: 18px; text-align: center;
+}
+.chip.active .chip-count { background: rgba(255, 255, 255, 0.28); }
+
+/* Results summary line */
+.gallery-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 18px; flex-wrap: wrap; gap: 8px;
+}
+.gallery-count { font-size: 13px; color: #9b8baf; }
+.gallery-count strong { color: #2d2438; }
+
+/* ==========================================================================
+   14. EMPTY STATE
+   ========================================================================== */
+.empty-state {
+    text-align: center; padding: 80px 24px;
+    color: #9b8baf; grid-column: 1 / -1;
+    animation: fadeSlideIn 0.4s ease both;
+}
+@keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.empty-state i { width: 52px; height: 52px; color: #c4b5fd; margin: 0 auto 16px; display: block; }
+.empty-state h3 { font-family: 'Playfair Display', serif; font-size: 21px; color: #2d2438; margin-bottom: 8px; }
+.empty-state p  { font-size: 14px; }
+
+/* ==========================================================================
+   15. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 900px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .lightbox-content { grid-template-columns: 1fr; max-height: 90vh; max-width: 480px; }
+    .lightbox-image { min-height: 280px; }
+    .lightbox-prev { left: 8px; }
+    .lightbox-next { right: 8px; }
+}
+
+@media (max-width: 640px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .lightbox { padding: 0; align-items: flex-end; }
+    .lightbox-content { border-radius: 24px 24px 0 0; max-height: 92vh; max-width: 100%; }
+    .lightbox-info { padding: 24px 20px; }
+    .lightbox-title { font-size: 21px; }
+}
+
+@media (max-width: 400px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   16. REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    .art-card,
+    .art-card::before,
+    .art-card::after,
+    .art-card-image img,
+    .art-card-overlay,
+    .lightbox-content,
+    .reveal,
+    .reveal-stagger > * {
+        animation: none !important;
+        transition: opacity 0.15s ease !important;
+        transform: none !important;
+    }
+    .sparkle, .art-particle { display: none !important; }
+}

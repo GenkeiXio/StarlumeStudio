@@ -506,11 +506,27 @@
                     <i data-lucide="message-square"></i> Commissions
                 </a>
             </li>
-            <li>
-                <a href="{{ route('login') }}" class="nav-auth">
-                    <i data-lucide="log-in" style="width:15px;height:15px;"></i> Log In
-                </a>
-            </li>
+            
+            @if(session()->has('admin_id'))
+                <li style="position:relative;">
+                    <div class="nav-auth" id="userMenuBtn">
+                        <i data-lucide="user"></i>
+                        {{ session('admin_name') }}
+                    </div>
+
+                    <!-- DROPDOWN -->
+                    <div id="userDropdown" style=" display:none; position:absolute; right:0; top:40px; background:white; border:1px solid #eee; border-radius:12px; padding:10px; box-shadow:0 6px 20px rgba(0,0,0,0.1); min-width:160px; z-index:999;">
+                        <a href="{{ route('admin.dashboard') }}" style="display:block;padding:8px 10px;">Dashboard</a>
+                        <a href="{{ route('logout') }}" style="display:block;padding:8px 10px;">Logout</a>
+                    </div>
+                </li>
+                @else
+                <li>
+                    <a href="{{ route('login') }}" class="nav-auth">
+                        <i data-lucide="log-in"></i> Log In
+                    </a>
+                </li>
+            @endif
         </ul>
 
         <!-- Mobile hamburger -->
@@ -570,6 +586,22 @@
                 ? '<i data-lucide="x"></i>'
                 : '<i data-lucide="menu"></i>';
             lucide.createIcons();
+        });
+    }
+
+    const btn = document.getElementById('userMenuBtn');
+    const dropdown = document.getElementById('userDropdown');
+
+    if (btn && dropdown) {
+        btn.addEventListener('click', () => {
+            dropdown.style.display =
+                dropdown.style.display === 'block' ? 'none' : 'block';
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!btn.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.style.display = 'none';
+            }
         });
     }
 </script>

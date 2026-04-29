@@ -20,6 +20,13 @@
             <p>Sign in or create an account</p>
         </div>
 
+        <!-- ERROR MESSAGE -->
+        @if(session('error'))
+            <div style="color:red; text-align:center; margin-bottom:10px;">
+                {{ session('error') }}
+            </div>
+        @endif
+
         <!-- Tabs -->
         <div class="auth-tabs">
             <button class="tab active" data-tab="login">Sign In</button>
@@ -38,7 +45,7 @@
                     <div class="input-wrap">
                         <i data-lucide="mail"></i>
                         <input type="email" name="email" class="form-control"
-                               placeholder="your@email.com">
+                               placeholder="your@email.com" required>
                     </div>
                 </div>
 
@@ -47,7 +54,7 @@
                     <div class="input-wrap">
                         <i data-lucide="lock"></i>
                         <input type="password" name="password" class="form-control"
-                               placeholder="••••••••">
+                               placeholder="••••••••" required>
                     </div>
                 </div>
 
@@ -55,14 +62,14 @@
             </form>
 
             <!-- REGISTER FORM -->
-            <form class="auth-form" id="registerForm" method="POST" action="#">
+            <form class="auth-form" id="registerForm" method="POST" action="{{ route('register.post') }}">
                 @csrf
 
                 <div class="form-group">
                     <label>Name</label>
                     <div class="input-wrap">
                         <i data-lucide="user"></i>
-                        <input type="text" class="form-control" placeholder="Your name">
+                        <input type="text" name="name" class="form-control" placeholder="Your name" required>
                     </div>
                 </div>
 
@@ -70,7 +77,7 @@
                     <label>Email</label>
                     <div class="input-wrap">
                         <i data-lucide="mail"></i>
-                        <input type="email" class="form-control" placeholder="your@email.com">
+                        <input type="email" name="email" class="form-control" placeholder="your@email.com" required>
                     </div>
                 </div>
 
@@ -78,7 +85,7 @@
                     <label>Password</label>
                     <div class="input-wrap">
                         <i data-lucide="lock"></i>
-                        <input type="password" class="form-control" placeholder="••••••••">
+                        <input type="password" name="password" class="form-control" placeholder="••••••••" required>
                     </div>
                 </div>
 
