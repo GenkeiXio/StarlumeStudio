@@ -40,7 +40,7 @@
                     All <span class="chip-count" aria-hidden="true">—</span>
                 </button>
                 @foreach($tags ?? ['fantasy', 'cozy', 'night', 'nature', 'character'] as $tag)
-                @php $tagName = is_string($tag) ? $tag : $tag->name; @endphp
+                @php $tagName = is_string($tag) ? $tag : $tag->tag_name; @endphp
                 <button class="chip" data-tag="{{ $tagName }}">
                     {{ $tagName }} <span class="chip-count" aria-hidden="true">—</span>
                 </button>
@@ -69,7 +69,7 @@
             <div class="art-card"
                  role="listitem"
                  data-id="{{ $art->art_id }}"
-                 data-tags="{{ $art->tags->pluck('name')->join(',') }}"
+                 data-tags="{{ $art->tags->pluck('tag_name')->join(',') }}"
                  data-title="{{ strtolower($art->title) }}"
                  tabindex="0"
                  aria-label="{{ $art->title }}"
@@ -77,8 +77,8 @@
                      '{{ $art->art_id }}',
                      '{{ addslashes($art->title) }}',
                      '{{ addslashes($art->description ?? '') }}',
-                     '{{ $art->image_path ? asset('storage/'.$art->image_path) : '' }}',
-                     '{{ $art->tags->pluck('name')->join(', ') }}'
+                     '{{ $art->image_path ? asset($art->image_path) : '' }}',
+                     '{{ $art->tags->pluck('tag_name')->join(', ') }}'
                  )"
                  onkeydown="if(event.key==='Enter'||event.key===' ')this.click()">
 
@@ -86,7 +86,7 @@
                     <div class="art-particles" aria-hidden="true"></div>
 
                     @if($art->image_path)
-                        <img src="{{ asset('storage/' . $art->image_path) }}"
+                        <img src="{{ asset($art->image_path) }}"
                              alt="{{ $art->title }}"
                              loading="lazy">
                     @else
@@ -105,8 +105,8 @@
                                              '{{ $art->art_id }}',
                                              '{{ addslashes($art->title) }}',
                                              '{{ addslashes($art->description ?? '') }}',
-                                             '{{ $art->image_path ? asset('storage/'.$art->image_path) : '' }}',
-                                             '{{ $art->tags->pluck('name')->join(', ') }}'
+                                             '{{ $art->image_path ? asset($art->image_path) : '' }}',
+                                             '{{ $art->tags->pluck('tag_name')->join(', ') }}'
                                          )">
                             <i data-lucide="expand"></i> View
                         </button>
@@ -119,7 +119,7 @@
                     @if($art->tags->count())
                     <div class="art-card-tags" aria-label="Tags">
                         @foreach($art->tags as $tag)
-                            <span class="art-tag">{{ $tag->name }}</span>
+                            <span class="art-tag">{{ $tag->tag_name }}</span>
                         @endforeach
                     </div>
                     @endif
@@ -231,4 +231,75 @@
 
 @push('scripts')
 <script src="{{ asset('js/gallery.js') }}"></script>
+<script>
+// Poll for latest published artworks and update the grid without reload
+(function(){
+    const grid = document.getElementById('galleryGrid');
+    if (!grid) return;
+
+    function exists(id){ return !!grid.querySelector(`[data-id="${id}"]`); }
+
+    function renderArt(a){
+        const div = document.createElement('div');
+        div.className = 'art-card';
+        div.setAttribute('role','listitem');
+        div.setAttribute('data-id', a.art_id);
+        div.setAttribute('data-tags', (a.tags||[]).join(','));
+        div.setAttribute('data-title', (a.title||'').toLowerCase());
+        div.tabIndex = 0;
+        div.innerHTML = `
+            <div class="art-card-image">
+                <div class="art-particles" aria-hidden="true"></div>
+                ${a.image_url ? `<img src="${a.image_url}" alt="${escapeHtml(a.title)}" loading="lazy">` : `<div class="art-card-placeholder"><i data-lucide="image-off"></i><span>No image</span></div>`}
+                <div class="art-card-overlay" aria-hidden="true">
+                    <button class="btn btn-primary btn-sm" style="font-size:12px;" tabindex="-1">View</button>
+                </div>
+            </div>
+            <div class="art-card-body">
+                <div class="art-card-title">${escapeHtml(a.title)}</div>
+                <div class="art-card-desc">${escapeHtml(a.description||'')}</div>
+                ${ (a.tags && a.tags.length) ? `<div class="art-card-tags" aria-label="Tags">${a.tags.map(t => `<span class="art-tag">${escapeHtml(t)}</span>`).join('')}</div>` : '' }
+            </div>
+        `;
+        // Wire up lightbox open and keyboard activation for injected cards
+        div.addEventListener('click', () => {
+            if (typeof openLightbox === 'function') {
+                openLightbox(a.art_id, a.title || '', a.description || '', a.image_url || '', (a.tags||[]).join(', '));
+            }
+        });
+        div.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                div.click();
+            }
+        });
+        return div;
+    }
+
+    function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+    async function poll(){
+        try {
+            const res = await fetch('{{ route('gallery.latest') }}', { headers: { 'X-Requested-With':'XMLHttpRequest' } });
+            if (!res.ok) return;
+            const items = await res.json();
+            // Prepend any new items (skip existing)
+            items.reverse().forEach(a => {
+                if (!exists(a.art_id)) {
+                    const node = renderArt(a);
+                    grid.insertBefore(node, grid.firstChild);
+                    // Render any lucide icons inside the new node
+                    try { if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons(); } catch(e){}
+                }
+            });
+        } catch (e) {
+            // silent
+        }
+    }
+
+    // initial poll and then every 12 seconds
+    poll();
+    setInterval(poll, 12000);
+})();
+</script>
 @endpush

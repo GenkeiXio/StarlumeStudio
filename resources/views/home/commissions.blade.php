@@ -2,11 +2,13 @@
 
 @section('title', 'Commissions — Starlume Studio')
 
+@push('styles')
 <link rel="stylesheet" href="{{ asset('css/commissions.css') }}">
+@endpush
 
 @section('content')
 
-<!-- Page Hero -->
+<!-- ===== PAGE HERO ===== -->
 <div class="page-hero">
     <div class="page-hero-inner">
         <div class="page-label">
@@ -17,11 +19,12 @@
     </div>
 </div>
 
+<!-- ===== MAIN SECTION ===== -->
 <section class="section" style="background: var(--cream);">
     <div class="container">
 
         <!-- Perk Cards -->
-        <div class="commission-perks">
+        <div class="commission-perks reveal-stagger">
             <div class="perk-card perk-pink">
                 <div class="perk-icon">⭐</div>
                 <div class="perk-title">Quality First</div>
@@ -47,142 +50,225 @@
         <!-- Form + FAQ -->
         <div class="commission-layout">
 
-            <!-- Form -->
-            <div class="form-card">
+            <!-- ── FORM ── -->
+            <div class="form-card reveal">
                 <h2>Submit a Request</h2>
 
-                <!-- Success / Error banners -->
+                {{-- Session banners --}}
                 @if(session('success'))
-                <div class="success-banner show">
+                <div class="banner banner-success show" role="status" aria-live="polite">
                     <i data-lucide="check-circle-2"></i>
-                    {{ session('success') }}
-                </div>
-                @endif
-                @if(session('error'))
-                <div class="error-banner show">
-                    <i data-lucide="alert-circle"></i>
-                    {{ session('error') }}
+                    <span>{{ session('success') }}</span>
                 </div>
                 @endif
 
-                <form action="{{ route('commissions.store') }}" method="POST" id="commissionForm" novalidate>
+                @if(session('error'))
+                <div class="banner banner-error show" role="alert">
+                    <i data-lucide="alert-circle"></i>
+                    <span>{{ session('error') }}</span>
+                </div>
+                @endif
+
+                <form action="{{ route('commissions.store') }}"
+                      method="POST"
+                      id="commissionForm"
+                      novalidate
+                      aria-label="Commission request form">
                     @csrf
 
+                    {{-- Name + Email row --}}
                     <div class="form-row">
+
                         <div class="form-group">
-                            <label class="form-label" for="name">Your Name <span class="required">*</span></label>
-                            <input
-                                type="text"
-                                id="name"
-                                name="name"
-                                class="form-control @error('name') invalid @enderror"
-                                placeholder="Yuki Tanaka"
-                                value="{{ old('name') }}"
-                                required
-                            >
-                            @error('name')
-                            <div class="field-error show">{{ $message }}</div>
-                            @enderror
+                            <label class="form-label" for="name">
+                                Your Name <span class="required" aria-hidden="true">*</span>
+                            </label>
+                            <div class="input-wrap">
+                                <i data-lucide="user" class="input-icon" aria-hidden="true"></i>
+                                <input
+                                    type="text"
+                                    id="name"
+                                    name="name"
+                                    class="form-control {{ $errors->has('name') ? 'invalid' : '' }}"
+                                    placeholder="Yuki Tanaka"
+                                    value="{{ old('name') }}"
+                                    autocomplete="name"
+                                    required
+                                    aria-required="true"
+                                    aria-describedby="name-error"
+                                >
+                            </div>
+                            <div class="field-error {{ $errors->has('name') ? 'show' : '' }}"
+                                 id="name-error" role="alert">
+                                {{ $errors->first('name') }}
+                            </div>
                         </div>
+
                         <div class="form-group">
-                            <label class="form-label" for="email">Email <span class="required">*</span></label>
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                class="form-control @error('email') invalid @enderror"
-                                placeholder="hello@example.com"
-                                value="{{ old('email') }}"
-                                required
-                            >
-                            @error('email')
-                            <div class="field-error show">{{ $message }}</div>
-                            @enderror
+                            <label class="form-label" for="email">
+                                Email <span class="required" aria-hidden="true">*</span>
+                            </label>
+                            <div class="input-wrap">
+                                <i data-lucide="mail" class="input-icon" aria-hidden="true"></i>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    class="form-control {{ $errors->has('email') ? 'invalid' : '' }}"
+                                    placeholder="hello@example.com"
+                                    value="{{ old('email') }}"
+                                    autocomplete="email"
+                                    required
+                                    aria-required="true"
+                                    aria-describedby="email-error"
+                                >
+                            </div>
+                            <div class="field-error {{ $errors->has('email') ? 'show' : '' }}"
+                                 id="email-error" role="alert">
+                                {{ $errors->first('email') }}
+                            </div>
                         </div>
+
                     </div>
 
+                    {{-- Commission Type --}}
                     <div class="form-group">
-                        <label class="form-label" for="commission_type">Commission Type <span class="required">*</span></label>
+                        <label class="form-label" for="commission_type">
+                            Commission Type <span class="required" aria-hidden="true">*</span>
+                        </label>
                         <select
                             id="commission_type"
                             name="commission_type"
-                            class="form-control @error('commission_type') invalid @enderror"
+                            class="form-control {{ $errors->has('commission_type') ? 'invalid' : '' }}"
                             required
+                            aria-required="true"
+                            aria-describedby="commission-type-error"
                         >
-                            <option value="" disabled {{ old('commission_type') ? '' : 'selected' }}>Select a type...</option>
-                            <option value="character_design" {{ old('commission_type') === 'character_design' ? 'selected' : '' }}>Character Design</option>
-                            <option value="scene_illustration" {{ old('commission_type') === 'scene_illustration' ? 'selected' : '' }}>Scene / Illustration</option>
-                            <option value="portrait" {{ old('commission_type') === 'portrait' ? 'selected' : '' }}>Portrait / Bust</option>
-                            <option value="chibi" {{ old('commission_type') === 'chibi' ? 'selected' : '' }}>Chibi / Cute Style</option>
-                            <option value="background" {{ old('commission_type') === 'background' ? 'selected' : '' }}>Background / Environment</option>
-                            <option value="other" {{ old('commission_type') === 'other' ? 'selected' : '' }}>Other</option>
+                            <option value="" disabled {{ old('commission_type') ? '' : 'selected' }}>
+                                Select a type…
+                            </option>
+                            @foreach([
+                                'character_design'  => 'Character Design',
+                                'scene_illustration' => 'Scene / Illustration',
+                                'portrait'          => 'Portrait / Bust',
+                                'chibi'             => 'Chibi / Cute Style',
+                                'background'        => 'Background / Environment',
+                                'other'             => 'Other',
+                            ] as $val => $label)
+                            <option value="{{ $val }}"
+                                {{ old('commission_type') === $val ? 'selected' : '' }}>
+                                {{ $label }}
+                            </option>
+                            @endforeach
                         </select>
-                        @error('commission_type')
-                        <div class="field-error show">{{ $message }}</div>
-                        @enderror
+                        <div class="field-error {{ $errors->has('commission_type') ? 'show' : '' }}"
+                             id="commission-type-error" role="alert">
+                            {{ $errors->first('commission_type') }}
+                        </div>
                     </div>
 
+                    {{-- Request Details --}}
                     <div class="form-group">
-                        <label class="form-label" for="request_details">Request Details <span class="required">*</span></label>
+                        <label class="form-label" for="request_details">
+                            Request Details <span class="required" aria-hidden="true">*</span>
+                        </label>
                         <textarea
                             id="request_details"
                             name="request_details"
-                            class="form-control form-control-textarea @error('request_details') invalid @enderror"
-                            placeholder="Describe your character, scene, mood, colors, pose, references..."
+                            class="form-control form-control-textarea {{ $errors->has('request_details') ? 'invalid' : '' }}"
+                            placeholder="Describe your character, scene, mood, colors, pose, art style, references…"
                             required
+                            aria-required="true"
+                            aria-describedby="request-details-error request-details-counter"
+                            maxlength="2000"
                         >{{ old('request_details') }}</textarea>
-                        @error('request_details')
-                        <div class="field-error show">{{ $message }}</div>
-                        @enderror
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-top:5px;">
+                            <div class="field-error {{ $errors->has('request_details') ? 'show' : '' }}"
+                                 id="request-details-error" role="alert" style="margin-top:0;">
+                                {{ $errors->first('request_details') }}
+                            </div>
+                            <div class="char-counter" id="requestDetailsCounter" aria-live="polite">
+                                0 / 2000
+                            </div>
+                        </div>
                     </div>
 
+                    {{-- Reference Links --}}
                     <div class="form-group">
-                        <label class="form-label" for="reference_links">Reference Links <span style="color:var(--muted); font-weight:400;">(optional)</span></label>
-                        <input
-                            type="text"
-                            id="reference_links"
-                            name="reference_links"
-                            class="form-control"
-                            placeholder="Pinterest, imgur links..."
-                            value="{{ old('reference_links') }}"
-                        >
+                        <label class="form-label" for="reference_links">
+                            Reference Links
+                            <span class="optional">(optional)</span>
+                        </label>
+                        <div class="input-wrap">
+                            <i data-lucide="link" class="input-icon" aria-hidden="true"></i>
+                            <input
+                                type="text"
+                                id="reference_links"
+                                name="reference_links"
+                                class="form-control"
+                                placeholder="Pinterest, Imgur, ArtStation links…"
+                                value="{{ old('reference_links') }}"
+                                autocomplete="off"
+                            >
+                        </div>
                     </div>
 
-                    <button type="submit" class="btn-submit">
+                    <button type="submit" class="btn-submit" id="submitBtn" aria-label="Send commission request">
                         <i data-lucide="send"></i>
                         Send Request
                     </button>
                 </form>
             </div>
 
-            <!-- FAQ -->
-            <div>
+            <!-- ── FAQ ── -->
+            <div class="reveal">
                 <div class="faq-card">
                     <h3>Frequently Asked</h3>
-                    <div class="faq-list">
+                    <div class="faq-list" role="list">
                         @foreach([
-                            ['q' => 'How long does a commission take?', 'a' => 'Most commissions are completed within 7–14 days depending on complexity. Simple portraits may be done sooner, while detailed scenes may take up to 3 weeks. You\'ll receive a sketch for approval before final rendering.'],
-                            ['q' => 'What file formats will I receive?', 'a' => 'You\'ll receive a high-resolution PNG file (300 DPI) as the final delivery. PSD source files can be requested for an additional fee.'],
-                            ['q' => 'Can I use the artwork commercially?', 'a' => 'Personal use is included in all commissions. Commercial licensing (merch, publications, etc.) requires a separate agreement — please mention it in your request.'],
-                            ['q' => 'Do you accept character design commissions?', 'a' => 'Yes! Character sheets with multiple poses and expressions are available. Please specify in your request how many poses or expressions you need.'],
-                            ['q' => 'How do I pay?', 'a' => 'Payment details and invoice will be sent after your request is reviewed and accepted. A 50% deposit is required to begin work.'],
-                        ] as $faq)
-                        <div class="faq-item">
-                            <div class="faq-question" onclick="toggleFaq(this)">
+                            [
+                                'q' => 'How long does a commission take?',
+                                'a' => 'Most commissions are completed within 7–14 days depending on complexity. Simple portraits may be done sooner, while detailed scenes may take up to 3 weeks. You\'ll receive a sketch for approval before final rendering.',
+                            ],
+                            [
+                                'q' => 'What file formats will I receive?',
+                                'a' => 'You\'ll receive a high-resolution PNG file (300 DPI) as the final delivery. PSD source files can be requested for an additional fee.',
+                            ],
+                            [
+                                'q' => 'Can I use the artwork commercially?',
+                                'a' => 'Personal use is included in all commissions. Commercial licensing (merch, publications, etc.) requires a separate agreement — please mention it in your request.',
+                            ],
+                            [
+                                'q' => 'Do you accept character design commissions?',
+                                'a' => 'Yes! Character sheets with multiple poses and expressions are available. Please specify in your request how many poses or expressions you need.',
+                            ],
+                            [
+                                'q' => 'How do I pay?',
+                                'a' => 'Payment details and an invoice will be sent after your request is reviewed and accepted. A 50% deposit is required to begin work.',
+                            ],
+                        ] as $i => $faq)
+                        <div class="faq-item" role="listitem">
+                            <div class="faq-question"
+                                 aria-expanded="false"
+                                 aria-controls="faq-answer-{{ $i }}">
                                 <span>{{ $faq['q'] }}</span>
-                                <span class="faq-toggle">+</span>
+                                <span class="faq-icon" aria-hidden="true">+</span>
                             </div>
-                            <div class="faq-answer">{{ $faq['a'] }}</div>
+                            <div class="faq-answer" id="faq-answer-{{ $i }}">
+                                {{ $faq['a'] }}
+                            </div>
                         </div>
                         @endforeach
                     </div>
                 </div>
             </div>
-        </div>
 
+        </div>
     </div>
 </section>
 
 @endsection
 
+@push('scripts')
 <script src="{{ asset('js/commissions.js') }}"></script>
+@endpush

@@ -145,7 +145,7 @@ document.querySelectorAll('#tagFilters .chip').forEach(chip => {
     chip.addEventListener('click', () => {
         document.querySelectorAll('#tagFilters .chip').forEach(c => c.classList.remove('active'));
         chip.classList.add('active');
-        activeTag = chip.dataset.tag;
+        activeTag = (chip.dataset.tag || '').toLowerCase();
         filterGallery();
     });
 });
@@ -194,7 +194,7 @@ function filterGallery() {
     document.querySelectorAll('#tagFilters .chip[data-tag]').forEach(chip => {
         const badge = chip.querySelector('.chip-count');
         if (!badge) return;
-        const tag = chip.dataset.tag;
+        const tag = (chip.dataset.tag || '').toLowerCase();
         if (tag === 'all') {
             badge.textContent = [...cards].filter(c => c.style.display !== 'none').length
                 || total;

@@ -98,11 +98,11 @@
         <div class="gallery-grid">
             @forelse($recentArtworks ?? [] as $art)
             <div class="art-card"
-                 onclick="openLightbox({{ $art->art_id }}, '{{ $art->title }}', '{{ $art->description }}', '{{ $art->image_path ? asset('storage/'.$art->image_path) : '' }}', '')">
+                 onclick="openLightbox({{ $art->art_id }}, '{{ $art->title }}', '{{ $art->description }}', '{{ $art->image_path ? asset($art->image_path) : '' }}', '')">
 
                 <div class="art-card-image">
                     @if($art->image_path)
-                        <img src="{{ asset('storage/' . $art->image_path) }}" alt="{{ $art->title }}">
+                        <img src="{{ asset($art->image_path) }}" alt="{{ $art->title }}">
                     @else
                         <div class="art-card-placeholder">
                             <i data-lucide="image-off"></i>

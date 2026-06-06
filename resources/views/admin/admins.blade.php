@@ -13,7 +13,7 @@
         Dashboard
         <span>Welcome back! Here's what's happening with your portfolio.</span>
     </div>
-    <a href="{{ route('artworks.create') }}" class="btn btn-primary">
+    <a href="{{ route('artworks.index') }}" class="btn btn-primary">
         <i data-lucide="plus"></i> New Artwork
     </a>
 </div>
@@ -67,10 +67,8 @@
 
 </div>
 
-{{-- ── ANALYTICS SECTION ───────────────────────────────────── --}}
 <div class="analytics">
 
-    {{-- Page Views Chart --}}
     <div class="chart">
         <div class="chart-header">
             <span class="chart-title">Page Views</span>
@@ -83,7 +81,6 @@
         <canvas id="viewsChart" width="600" height="180" style="width:100%;height:180px;"></canvas>
     </div>
 
-    {{-- Commission Status Donut --}}
     <div class="chart">
         <div class="chart-header">
             <span class="chart-title">Commissions</span>
@@ -157,7 +154,7 @@
             <span class="chart-title">Quick Actions</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;">
-            <a href="{{ route('artworks.create') }}" class="btn btn-primary" style="justify-content:center;">
+            <a href="{{ route('artworks.index') }}" class="btn btn-primary" style="justify-content:center;">
                 <i data-lucide="image-plus"></i> Upload Artwork
             </a>
             <a href="{{ route('storyworks.create') }}" class="btn btn-outline" style="justify-content:center;">

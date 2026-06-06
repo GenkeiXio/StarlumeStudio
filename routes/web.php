@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 
 use App\Http\Controllers\Auth\AdminAuthController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Works\ArtworksController;
 
 /*
 |--------------------------------------------------------------------------
@@ -30,22 +31,17 @@ Route::prefix('admin')
         Route::get('/', fn () => redirect()->route('dashboard'));
 
         // Dashboard (already correct)
-        Route::get('/dashboard', [DashboardController::class, 'index'])
-            ->name('admin.dashboard');
-
+        Route::get('/dashboard', [DashboardController::class, 'index']) ->name('admin.dashboard');
 
         /*
         |--------------------------------------------------------------------------
         | ARTWORKS (using existing blade: admin.artworks)
         |--------------------------------------------------------------------------
         */
-        Route::get('/artworks', fn () => view('admin.artworks'))->name('artworks.index');
-        Route::get('/artworks/create', fn () => view('admin.artworks'))->name('artworks.create');
-        Route::post('/artworks', fn () => back()->with('success', 'Artwork saved'))->name('artworks.store');
-        Route::get('/artworks/{id}', fn () => view('admin.artworks'))->name('artworks.show');
-        Route::get('/artworks/{id}/edit', fn () => view('admin.artworks'))->name('artworks.edit');
-        Route::put('/artworks/{id}', fn () => back()->with('success', 'Artwork updated'))->name('artworks.update');
-        Route::delete('/artworks/{id}', fn () => back()->with('success', 'Artwork deleted'))->name('artworks.destroy');
+        Route::get('/artworks',           [ArtworksController::class, 'index'])  ->name('artworks.index');
+        Route::post('/artworks',          [ArtworksController::class, 'store'])  ->name('artworks.store');
+        Route::put('/artworks/{id}',      [ArtworksController::class, 'update']) ->name('artworks.update');
+        Route::delete('/artworks/{id}',   [ArtworksController::class, 'destroy'])->name('artworks.destroy');
 
 
         /*
@@ -81,7 +77,8 @@ Route::prefix('admin')
 */
 
 Route::get('/', fn () => view('home.home'))->name('home');
-Route::get('/gallery', fn () => view('home.gallery'))->name('gallery');
+Route::get('/gallery', [ArtworksController::class, 'gallery'])->name('gallery');
+Route::get('/gallery/latest', [ArtworksController::class, 'latest'])->name('gallery.latest');
 Route::get('/stories', fn () => view('home.stories'))->name('stories');
 Route::get('/commissions', fn () => view('home.commissions'))->name('commissions');
 

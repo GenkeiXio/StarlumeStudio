@@ -1,171 +1,581 @@
-/* ===== STORIES PAGE — Cozy reading theme ===== */
-    :root {
-        --cozy-bg: #faf8f4;
-        --cozy-card: #fffdf9;
-        --cozy-border: #ede8dc;
-        --cozy-text: #3b2f1e;
-        --cozy-muted: #9c8b7a;
-        --cozy-accent: var(--pink-500);
-    }
+/* ==========================================================================
+   STARLUME — STORIES PAGE  v2.0
+   Cozy reading theme with premium animations
+   ========================================================================== */
 
-    body { background: var(--cozy-bg); }
+/* ==========================================================================
+   1. COZY THEME TOKENS
+   ========================================================================== */
+:root {
+    --cozy-bg:      #faf8f4;
+    --cozy-bg-alt:  #f5f1eb;
+    --cozy-card:    #fffdf9;
+    --cozy-border:  #ede8dc;
+    --cozy-text:    #3b2f1e;
+    --cozy-muted:   #9c8b7a;
+    --cozy-shadow:  rgba(80, 50, 20, 0.07);
+    --cozy-shadow-hover: rgba(80, 50, 20, 0.14);
 
-    /* Stories page hero uses a warmer tone */
-    .stories-hero {
-        background: linear-gradient(135deg, #fce4ec 0%, #f3e8ff 50%, #e8f4fd 100%);
-        padding: 56px 24px 48px;
-        text-align: center;
-        position: relative;
-        overflow: hidden;
-    }
-    .stories-hero::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background:
-            radial-gradient(ellipse at 25% 60%, rgba(253,186,116,0.12) 0%, transparent 55%),
-            radial-gradient(ellipse at 75% 35%, rgba(196,181,253,0.2) 0%, transparent 55%);
-        pointer-events: none;
-    }
-    .stories-hero-inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+    /* Genre palette */
+    --genre-fantasy-bg:  rgba(196, 181, 253, 0.78);
+    --genre-fantasy-text: #4c1d95;
+    --genre-scifi-bg:    rgba(147, 197, 253, 0.78);
+    --genre-scifi-text:  #1e3a5f;
+    --genre-cozy-bg:     rgba(253, 186, 116, 0.78);
+    --genre-cozy-text:   #7c3800;
+    --genre-romance-bg:  rgba(249, 168, 212, 0.78);
+    --genre-romance-text:#86185d;
+    --genre-default-bg:  rgba(249, 168, 212, 0.78);
+    --genre-default-text:#86185d;
+}
 
-    /* Story Card */
-    .stories-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 28px;
-    }
+/* ==========================================================================
+   2. PAGE HERO
+   ========================================================================== */
+.stories-hero {
+    background: linear-gradient(135deg, #fce4ec 0%, #f3e8ff 50%, #e8f4fd 100%);
+    padding: 60px 24px 52px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
 
-    .story-card {
-        background: var(--cozy-card);
-        border-radius: var(--radius-lg);
-        border: 1px solid var(--cozy-border);
-        overflow: hidden;
-        transition: all 0.28s ease;
-        box-shadow: 0 2px 12px rgba(80,50,20,0.07);
-        display: flex;
-        flex-direction: column;
-    }
-    .story-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 12px 36px rgba(80,50,20,0.12);
-    }
+.stories-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
 
-    .story-cover {
-        height: 220px;
-        position: relative;
-        overflow: hidden;
-        background: linear-gradient(145deg, #fce4ec, #ede7f6);
-        flex-shrink: 0;
-    }
-    .story-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
-    .story-card:hover .story-cover img { transform: scale(1.04); }
-    .story-cover-placeholder {
-        width: 100%; height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--lavender-300);
-        font-size: 48px;
-    }
-    .story-cover-placeholder i { width: 40px; height: 40px; }
+    background:
+        linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.45)), /* overlay */
+        url('/assets/StarlumeStories.png') center bottom /cover no-repeat,            /* image */
+        radial-gradient(ellipse at 22% 65%, rgba(253,186,116,0.13), transparent 52%),
+        radial-gradient(ellipse at 78% 30%, rgba(196,181,253,0.22), transparent 52%),
+        radial-gradient(ellipse at 50% 90%, rgba(147,197,253,0.10), transparent 50%);
 
-    /* Genre badge on cover */
-    .story-genre {
-        position: absolute;
-        top: 12px; left: 12px;
-        padding: 4px 12px;
-        border-radius: 99px;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        backdrop-filter: blur(8px);
-        border: 1px solid rgba(255,255,255,0.4);
-    }
-    .genre-fantasy { background: rgba(196,181,253,0.75); color: #4c1d95; }
-    .genre-sci-fi { background: rgba(147,197,253,0.75); color: #1e3a5f; }
-    .genre-cozy { background: rgba(253,186,116,0.75); color: #7c3800; }
-    .genre-default { background: rgba(249,168,212,0.75); color: #86185d; }
+    z-index: 0;
+    pointer-events: none;
 
-    .story-body { padding: 20px 20px 24px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
-    .story-title {
-        font-family: var(--font-display);
-        font-size: 18px;
-        font-weight: 700;
-        color: var(--cozy-text);
-        line-height: 1.3;
-    }
-    .story-desc {
-        font-size: 13.5px;
-        color: var(--cozy-muted);
-        line-height: 1.7;
-        flex: 1;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-    .story-meta {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-size: 12.5px;
-        color: var(--cozy-muted);
-    }
-    .story-meta i { width: 13px; height: 13px; }
-    .story-meta span { display: flex; align-items: center; gap: 4px; }
+    backdrop-filter: blur(2px); /* premium softness */
+}
 
-    .story-actions { display: flex; gap: 8px; margin-top: 4px; }
-    .story-actions .btn { flex: 1; font-size: 13px; padding: 10px 16px; }
+/* Floating ambient dots */
+.stories-hero::after {
+    content: '';
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+        radial-gradient(circle 3px at 18% 30%, rgba(249,168,212,.6), transparent),
+        radial-gradient(circle 2px at 82% 22%, rgba(196,181,253,.6), transparent),
+        radial-gradient(circle 4px at 65% 72%, rgba(253,186,116,.5), transparent),
+        radial-gradient(circle 2px at 38% 80%, rgba(147,197,253,.5), transparent);
+}
 
-    /* ===== CHAPTER LIST (inside story) ===== */
-    .chapter-list { display: flex; flex-direction: column; gap: 10px; }
-    .chapter-item {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 14px 16px;
-        background: var(--cozy-card);
-        border: 1px solid var(--cozy-border);
-        border-radius: var(--radius-md);
-        text-decoration: none;
-        color: var(--cozy-text);
-        transition: all 0.2s ease;
-        box-shadow: var(--shadow-sm);
-    }
-    .chapter-item:hover {
-        border-color: var(--pink-300);
-        background: var(--pink-100);
-        transform: translateX(4px);
-    }
-    .chapter-num {
-        width: 36px; height: 36px;
-        border-radius: 50%;
-        background: var(--lavender-100);
-        color: var(--lavender-400);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 13px;
-        font-weight: 700;
-        flex-shrink: 0;
-    }
-    .chapter-info { flex: 1; min-width: 0; }
-    .chapter-title { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .chapter-meta { font-size: 12px; color: var(--cozy-muted); margin-top: 2px; }
-    .chapter-arrow { color: var(--pink-400); flex-shrink: 0; }
-    .chapter-arrow i { width: 16px; height: 16px; }
+.stories-hero-inner {
+    position: relative; z-index: 1;
+    max-width: 620px; margin: 0 auto;
+}
 
-    /* Empty state */
-    .empty-state {
-        text-align: center;
-        padding: 80px 24px;
-        color: var(--muted);
-        grid-column: 1 / -1;
-    }
-    .empty-state i { width: 48px; height: 48px; color: var(--lavender-300); margin: 0 auto 16px; display: block; }
-    .empty-state h3 { font-family: var(--font-display); font-size: 20px; color: var(--charcoal); margin-bottom: 8px; }
+.stories-hero h1 {
+    font-family: var(--font-display, 'Playfair Display', serif);
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 700;
+    color: var(--charcoal, #2d2438);
+    margin-bottom: 12px;
+    line-height: 1.2;
+    animation: fadeSlideIn 0.6s ease both;
+}
 
-    @media (max-width: 900px) { .stories-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 580px) { .stories-grid { grid-template-columns: 1fr; } }
+.stories-hero p {
+    font-size: 15px;
+    color: var(--muted, #8b7fa3);
+    margin-bottom: 28px;
+    animation: fadeSlideIn 0.6s 0.1s ease both;
+}
+
+@keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   3. FILTER CHIPS (shared with gallery, but stories-specific active colour)
+   ========================================================================== */
+.filter-row {
+    display: flex; align-items: center; gap: 8px;
+    flex-wrap: wrap; justify-content: center;
+    animation: fadeSlideIn 0.6s 0.2s ease both;
+}
+
+.chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 16px; border-radius: 99px;
+    font-size: 12px; font-weight: 600;
+    background: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(8px);
+    color: #8b7fa3;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    transition: all 0.22s ease;
+    white-space: nowrap; user-select: none;
+}
+
+.chip:hover {
+    background: rgba(255, 255, 255, 0.92);
+    color: #2d2438;
+    border-color: rgba(253, 186, 116, 0.5);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 12px rgba(80, 50, 20, 0.10);
+}
+
+.chip.active {
+    background: var(--cozy-text, #3b2f1e);
+    color: #fff;
+    border-color: var(--cozy-text, #3b2f1e);
+    box-shadow: 0 4px 14px rgba(59, 47, 30, 0.28);
+    transform: translateY(-1px);
+}
+
+/* Story-specific search input */
+.story-search-wrap {
+    position: relative; max-width: 420px;
+    margin: 0 auto 20px;
+}
+.story-search-wrap > i {
+    position: absolute; left: 14px; top: 50%;
+    transform: translateY(-50%);
+    width: 15px; height: 15px; color: #b8aece;
+    pointer-events: none; z-index: 1;
+}
+
+.story-search-input {
+    width: 100%;
+    padding: 11px 40px 11px 42px;
+    border-radius: 99px;
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; color: #3b2f1e;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 2px 12px rgba(80, 50, 20, 0.07);
+}
+.story-search-input::placeholder { color: #b8aece; }
+.story-search-input:focus {
+    border-color: rgba(253, 186, 116, 0.8);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 0 0 4px rgba(253, 186, 116, 0.18);
+}
+
+.story-search-clear {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #d1c4b0; color: white; border: none; cursor: pointer;
+    display: none; align-items: center; justify-content: center;
+    font-size: 11px; transition: background 0.18s; z-index: 2;
+}
+.story-search-clear.visible { display: flex; }
+.story-search-clear:hover { background: #ec4899; }
+
+/* ==========================================================================
+   4. STORIES GRID
+   ========================================================================== */
+.stories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+/* Results meta */
+.stories-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px; flex-wrap: wrap; gap: 8px;
+}
+.stories-count { font-size: 13px; color: var(--cozy-muted); }
+.stories-count strong { color: var(--cozy-text); }
+
+/* ==========================================================================
+   5. STORY CARD — BASE
+   ========================================================================== */
+.story-card {
+    background: var(--cozy-card, #fffdf9);
+    border-radius: var(--radius-lg, 22px);
+    border: 1px solid var(--cozy-border, #ede8dc);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    position: relative;
+    cursor: pointer;
+
+    /* 3D tilt */
+    transform-style: preserve-3d;
+    perspective: 900px;
+    will-change: transform;
+
+    transition: box-shadow 0.45s ease, border-color 0.3s ease;
+    box-shadow: 0 3px 14px var(--cozy-shadow);
+}
+
+.story-card.tilt-active {
+    transition: transform 0.08s linear, box-shadow 0.08s linear;
+}
+
+.story-card.tilt-leave {
+    transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1),
+                box-shadow  0.65s cubic-bezier(0.23, 1, 0.32, 1),
+                border-color 0.3s ease;
+}
+
+.story-card:hover {
+    border-color: rgba(253, 186, 116, 0.5);
+    box-shadow:
+        0 18px 48px var(--cozy-shadow-hover),
+        0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================================================
+   6. STORY CARD — SHINE (::before) + GLOW (::after)
+   ========================================================================== */
+.story-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(
+        118deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.5) 48%,
+        transparent 100%
+    );
+    transform: translateX(-110%);
+    opacity: 0; z-index: 5;
+    pointer-events: none; border-radius: inherit;
+}
+
+.story-card:hover::before {
+    opacity: 1;
+    animation: shine 0.72s ease forwards;
+}
+
+@keyframes shine {
+    from { transform: translateX(-110%); }
+    to   { transform: translateX(125%); }
+}
+
+.story-card::after {
+    content: '';
+    position: absolute; inset: 0; border-radius: inherit;
+    background: radial-gradient(
+        circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.15) 0%,
+        transparent 52%
+    );
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none; z-index: 4;
+}
+
+.story-card:hover::after { opacity: 1; }
+
+/* ==========================================================================
+   7. COVER IMAGE
+   ========================================================================== */
+.story-cover {
+    height: 230px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #fce4ec, #ede7f6);
+    flex-shrink: 0;
+}
+
+.story-cover img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    opacity: 0;
+    transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.story-cover img.loaded { opacity: 1; }
+.story-card:hover .story-cover img { transform: scale(1.07); }
+
+.story-cover-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    color: #c4b5fd; font-size: 48px;
+    background: linear-gradient(145deg, #fce4ec, #ede7f6);
+}
+.story-cover-placeholder i { width: 44px; height: 44px; opacity: 0.55; }
+
+/* ==========================================================================
+   8. COVER OVERLAY (animated gradient)
+   ========================================================================== */
+.story-cover-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+        125deg,
+        rgba(253, 186, 116, 0.55),
+        rgba(249, 168, 212, 0.55),
+        rgba(196, 181, 253, 0.55)
+    );
+    background-size: 220% 220%;
+    animation: gradientMove 7s ease infinite;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+    display: flex; align-items: flex-end; padding: 16px; gap: 8px;
+}
+
+.story-card:hover .story-cover-overlay { opacity: 1; }
+
+@keyframes gradientMove {
+    0%   { background-position: 0%   50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0%   50%; }
+}
+
+/* ==========================================================================
+   9. GENRE BADGE
+   ========================================================================== */
+.story-genre {
+    position: absolute; top: 12px; left: 12px; z-index: 3;
+    padding: 4px 12px; border-radius: 99px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.07em; text-transform: uppercase;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    transition: transform 0.2s ease;
+}
+.story-card:hover .story-genre { transform: scale(1.05); }
+
+.genre-fantasy  { background: var(--genre-fantasy-bg);  color: var(--genre-fantasy-text); }
+.genre-sci-fi   { background: var(--genre-scifi-bg);    color: var(--genre-scifi-text); }
+.genre-cozy     { background: var(--genre-cozy-bg);     color: var(--genre-cozy-text); }
+.genre-romance  { background: var(--genre-romance-bg);  color: var(--genre-romance-text); }
+.genre-default  { background: var(--genre-default-bg);  color: var(--genre-default-text); }
+
+/* ==========================================================================
+   10. CARD BODY
+   ========================================================================== */
+.story-body {
+    padding: 20px 20px 24px;
+    flex: 1; display: flex; flex-direction: column; gap: 10px;
+    position: relative; z-index: 1;
+}
+
+.story-title {
+    font-family: var(--font-display, 'Playfair Display', serif);
+    font-size: 18px; font-weight: 700;
+    color: var(--cozy-text, #3b2f1e);
+    line-height: 1.3;
+    transition: color 0.2s ease;
+}
+.story-card:hover .story-title { color: #c05c10; }
+
+.story-desc {
+    font-size: 13.5px;
+    color: var(--cozy-muted, #9c8b7a);
+    line-height: 1.7; flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.story-meta {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 12.5px; color: var(--cozy-muted);
+}
+.story-meta i     { width: 13px; height: 13px; }
+.story-meta span  { display: flex; align-items: center; gap: 4px; }
+
+.story-actions    { display: flex; gap: 8px; margin-top: 4px; }
+.story-actions .btn { flex: 1; font-size: 13px; padding: 10px 16px; }
+
+/* ==========================================================================
+   11. SPARKLE TRAIL
+   ========================================================================== */
+.story-sparkle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: sparkleFloat 0.9s ease forwards;
+    z-index: 6;
+    width: 5px; height: 5px;
+}
+
+@keyframes sparkleFloat {
+    0%   { opacity: 1; transform: scale(1)    translateY(0); }
+    55%  { opacity: 0.5; }
+    100% { opacity: 0; transform: scale(0.3) translateY(-18px); }
+}
+
+/* ==========================================================================
+   12. BURST PARTICLES (mouseenter)
+   ========================================================================== */
+.story-particles {
+    position: absolute; inset: 0;
+    pointer-events: none; overflow: hidden; z-index: 5;
+}
+
+.story-particle {
+    position: absolute; border-radius: 50%;
+    opacity: 0; animation: floatParticle 1.15s ease forwards;
+}
+
+@keyframes floatParticle {
+    0%   { transform: translateY(0)     scale(0.4); opacity: 0; }
+    18%  { opacity: 0.85; }
+    100% { transform: translateY(-52px) scale(1.1); opacity: 0; }
+}
+
+/* ==========================================================================
+   13. SCROLL REVEAL
+   ========================================================================== */
+.reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+
+.reveal-stagger > * {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal-stagger.in-view > *:nth-child(1) { opacity:1; transform:none; transition-delay:0.04s; }
+.reveal-stagger.in-view > *:nth-child(2) { opacity:1; transform:none; transition-delay:0.11s; }
+.reveal-stagger.in-view > *:nth-child(3) { opacity:1; transform:none; transition-delay:0.18s; }
+.reveal-stagger.in-view > *:nth-child(4) { opacity:1; transform:none; transition-delay:0.25s; }
+.reveal-stagger.in-view > *:nth-child(5) { opacity:1; transform:none; transition-delay:0.32s; }
+.reveal-stagger.in-view > *:nth-child(6) { opacity:1; transform:none; transition-delay:0.38s; }
+.reveal-stagger.in-view > *:nth-child(n+7){ opacity:1; transform:none; transition-delay:0.44s; }
+
+/* ==========================================================================
+   14. CHAPTER LIST (story detail view)
+   ========================================================================== */
+.chapter-list { display: flex; flex-direction: column; gap: 10px; }
+
+.chapter-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px;
+    background: var(--cozy-card);
+    border: 1px solid var(--cozy-border);
+    border-radius: var(--radius-md, 16px);
+    text-decoration: none; color: var(--cozy-text);
+    transition: all 0.22s ease;
+    box-shadow: 0 2px 8px var(--cozy-shadow);
+    position: relative; overflow: hidden;
+}
+
+.chapter-item::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--cozy-border);
+    border-radius: 0 3px 3px 0;
+    transition: background 0.22s ease, width 0.22s ease;
+}
+
+.chapter-item:hover {
+    border-color: rgba(253, 186, 116, 0.55);
+    background: linear-gradient(135deg, #fffdf9, #fff8f0);
+    transform: translateX(5px);
+    box-shadow: 0 4px 18px var(--cozy-shadow-hover);
+}
+
+.chapter-item:hover::before {
+    background: #f59e0b;
+    width: 4px;
+}
+
+.chapter-num {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: #ede9fe; color: #a78bfa;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; flex-shrink: 0;
+    transition: background 0.22s, color 0.22s, transform 0.22s;
+}
+.chapter-item:hover .chapter-num {
+    background: #f59e0b; color: white;
+    transform: scale(1.1);
+}
+
+.chapter-info { flex: 1; min-width: 0; }
+.chapter-title {
+    font-weight: 600; font-size: 14px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    transition: color 0.18s;
+}
+.chapter-item:hover .chapter-title { color: #c05c10; }
+.chapter-meta { font-size: 12px; color: var(--cozy-muted); margin-top: 2px; }
+
+.chapter-arrow { color: #fcd34d; flex-shrink: 0; transition: transform 0.22s ease; }
+.chapter-item:hover .chapter-arrow { transform: translateX(4px); }
+.chapter-arrow i { width: 16px; height: 16px; }
+
+/* ==========================================================================
+   15. EMPTY STATE
+   ========================================================================== */
+.empty-state {
+    text-align: center; padding: 80px 24px;
+    color: var(--cozy-muted); grid-column: 1 / -1;
+    animation: fadeSlideIn 0.4s ease both;
+}
+.empty-state i {
+    width: 52px; height: 52px; color: #c4b5fd;
+    margin: 0 auto 16px; display: block;
+}
+.empty-state h3 {
+    font-family: var(--font-display, 'Playfair Display', serif);
+    font-size: 21px; color: var(--cozy-text); margin-bottom: 8px;
+}
+.empty-state p { font-size: 14px; }
+
+/* ==========================================================================
+   16. SKELETON LOADING
+   ========================================================================== */
+.story-card.is-loading .story-cover {
+    background: linear-gradient(90deg, #f5ede0 0%, #ede5d8 45%, #f5ede0 100%);
+    background-size: 200% 100%;
+    animation: skeletonShimmer 1.6s ease-in-out infinite;
+}
+.story-card.is-loading .story-title,
+.story-card.is-loading .story-desc {
+    background: #ede8dc; color: transparent;
+    border-radius: 6px;
+    animation: skeletonShimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes skeletonShimmer {
+    0%   { background-position:  200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ==========================================================================
+   17. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .stories-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+}
+
+@media (max-width: 900px) {
+    .stories-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 580px) {
+    .stories-grid { grid-template-columns: 1fr; gap: 18px; }
+    .stories-hero  { padding: 44px 20px 40px; }
+    .story-cover   { height: 200px; }
+}
+
+/* ==========================================================================
+   18. REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    .story-card,
+    .story-card::before,
+    .story-card::after,
+    .story-cover img,
+    .story-cover-overlay,
+    .chapter-item,
+    .reveal,
+    .reveal-stagger > * {
+        animation: none !important;
+        transition: opacity 0.15s ease !important;
+        transform: none !important;
+    }
+    .story-sparkle, .story-particle { display: none !important; }
+}
